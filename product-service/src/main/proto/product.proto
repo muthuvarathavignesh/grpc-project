@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.mvv.product.grpc";
+option java_outer_classname = "ProductProto";
+
+package com.mvv.product.grpc;
+
+message Product {
+  int64 id = 1;
+  string name = 2;
+  string description = 3;
+  double price = 4;
+  bool status = 5;
+  int32 count = 6;
+}
+
+message GetProductRequest {
+  int64 id = 1;
+}
+
+service ProductService {
+  rpc getProduct (GetProductRequest) returns (Product);
+
+  rpc getProductStream (GetProductRequest) returns (stream  Product);
+}
